@@ -9,10 +9,14 @@ const index = await readFile(resolve(root, "index.html"), "utf8");
 const app = await readFile(resolve(root, "assets/js/app.js"), "utf8");
 const workflow = await readFile(resolve(root, ".github/workflows/deploy-pages.yml"), "utf8");
 const vault = JSON.parse(await readFile(resolve(root, "data/admin-vault.json"), "utf8"));
+const target = JSON.parse(await readFile(resolve(root, "data/site-target.json"), "utf8"));
 
 check("页面包含管理员密码验证", index.includes("管理员密码") && index.includes("验证并进入"));
 check("页面包含自动生成和复制按钮", index.includes("自动生成新密钥") && index.includes("复制访问密钥"));
-check("不使用外部 CDN 或字体", !/https?:\/\/|googleapis|gstatic|cdn\./i.test(index));
+check("页面包含无终端资料更新器", index.includes("临时网页更新资料") && index.includes("生成加密 materials.json") && app.includes("encryptEditableMaterial"));
+check("GitHub 网页编辑目标已配置", /^https:\/\/github\.com\//.test(target.githubEditUrl) && /^https:\/\//.test(target.materialsUrl));
+check("管理网页不接收 GitHub Token", !/api\.github\.com|github.?token|personal access token/i.test(index + app));
+check("不使用外部 CDN 或字体", !/(?:src|href)="https?:\/\/|googleapis|gstatic|cdnjs|unpkg|jsdelivr/i.test(index));
 check("不持久化管理员密码和签名私钥", !/localStorage|sessionStorage|indexedDB/i.test(app));
 check("配置包含两个加密管理员槽且没有明文私钥", !/privateKey|contentKey|"d"/.test(JSON.stringify(vault)) && (!vault.configured || (vault.accounts?.length === 2 && vault.accounts.every((item) => item.ciphertext))));
 check("Pages 只上传静态文件", workflow.includes("cp -R assets data dist/"));

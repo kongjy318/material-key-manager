@@ -88,6 +88,25 @@ git push origin main
 
 提交前务必检查 `git status`，不要提交 `.env`、`*.backup.json` 或 `node_modules`。重新运行 `npm run setup-auth` 会更换签名密钥对，让此前生成的全部访问密钥失效；不要把它当作日常更新命令。
 
+## 无终端临时更新资料
+
+在没有项目文件、Node.js 或终端的电脑上，可以直接使用管理网站完成资料加密，再通过 GitHub 网页提交：
+
+1. 建议打开浏览器无痕/隐私窗口；不要在网吧、公共机房或无法信任的电脑上输入管理员密码。
+2. 打开管理网站，输入两个管理员密码中的任意一个。
+3. 找到“临时网页更新资料”，点击“读取线上资料”。如果跨域读取失败，可从 GitHub 下载 `data/materials.json`，再选择本地文件。
+4. 在网页里新增、编辑或删除资料。所有明文链接只保存在当前页面内存。
+5. 点击“生成加密 materials.json”，再点击“复制全部 JSON”。
+6. 点击“打开 GitHub 编辑页面”。此时需要在浏览器登录拥有 `kongjy318/material-download-site` 写权限的 GitHub 账号。
+7. 在 GitHub 打开 `data/materials.json` 的铅笔编辑界面：
+   - macOS 按 `Command + A`；
+   - Windows 按 `Ctrl + A`。
+8. 粘贴新 JSON，点击 **Commit changes…**，填写例如 `Update materials from web manager`，并提交到 `main`；如果仓库规则不允许直接提交，就创建分支和 Pull Request。
+9. 打开 Actions 页面，等待部署变绿。
+10. 完成后退出管理网站、退出 GitHub、关闭无痕窗口，并删除下载过的 `materials.json`。
+
+这个流程不需要 GitHub Token，也不会让管理网站直接获得仓库权限。GitHub 官方支持在浏览器文件编辑器中修改并提交文件；如果当前账号对他人的仓库没有写权限，GitHub 会改为创建 Fork 和 Pull Request。
+
 ## 自检
 
 ```bash

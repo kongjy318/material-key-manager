@@ -54,6 +54,61 @@
             </div>
             <p class="warning">密钥只显示在当前页面，不会自动保存。请复制后立即妥善交付。</p>
           </div>
+
+          <section class="web-updater" aria-labelledby="updater-title">
+            <div class="step-title"><span>03</span><div><h3 id="updater-title">临时网页更新资料</h3><p>适合在没有项目文件和终端的电脑上使用</p></div></div>
+            <div class="updater-intro">
+              <p>读取线上加密资料，在当前浏览器中编辑并重新加密。完成后复制 JSON，到 GitHub 网页替换文件并提交。</p>
+              <div class="updater-actions">
+                <button class="primary-button" id="load-online" type="button">读取线上资料</button>
+                <label class="secondary-button" for="load-file">选择本地 materials.json<input id="load-file" type="file" accept="application/json,.json"></label>
+              </div>
+              <p class="message" id="updater-message" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="updater-workspace" id="updater-workspace" hidden>
+              <div class="material-toolbar">
+                <div><strong>资料列表</strong><span id="editable-count"></span></div>
+                <button class="secondary-button" id="add-material" type="button">＋ 新增资料</button>
+              </div>
+              <div class="editable-list" id="editable-list"></div>
+
+              <form class="material-form" id="material-form" hidden novalidate>
+                <div class="form-heading"><strong id="form-title">新增资料</strong><button id="cancel-edit" type="button">取消</button></div>
+                <div class="form-grid">
+                  <label>资料标题<input id="material-title" type="text" maxlength="80" required></label>
+                  <label>资料分类<input id="material-category" type="text" maxlength="30" required></label>
+                  <label class="wide">资料简介<textarea id="material-description" maxlength="300" rows="3" required></textarea></label>
+                  <label class="wide">百度网盘完整分享链接<input id="material-link" type="url" placeholder="https://pan.baidu.com/s/...?pwd=..." required></label>
+                  <label class="wide">封面路径（可选）<input id="material-cover" type="text" placeholder="./assets/images/example.webp"></label>
+                </div>
+                <p class="message" id="form-message" role="alert"></p>
+                <button class="primary-button" type="submit">保存到临时列表</button>
+              </form>
+
+              <div class="export-panel">
+                <strong>生成 GitHub 更新内容</strong>
+                <p>确认资料列表无误后，生成新的加密 JSON。原资料文件不会被直接修改。</p>
+                <button class="primary-button accent-button" id="generate-json" type="button">生成加密 materials.json</button>
+                <div class="json-result" id="json-result" hidden>
+                  <textarea id="json-output" readonly aria-label="生成的 materials.json"></textarea>
+                  <div class="json-buttons">
+                    <button class="download-button" id="copy-json" type="button">复制全部 JSON</button>
+                    <button class="secondary-button" id="download-json" type="button">下载文件</button>
+                    <a class="secondary-button" id="open-github-editor" href="#" target="_blank" rel="noopener noreferrer">打开 GitHub 编辑页面 ↗</a>
+                  </div>
+                  <p class="copy-message" id="json-message" aria-live="polite"></p>
+                  <ol class="github-steps">
+                    <li>先点击“复制全部 JSON”。</li>
+                    <li>打开 GitHub 编辑页面；如果出现登录页，请登录有仓库写权限的账号。</li>
+                    <li>点击铅笔编辑按钮后，在编辑框内按 macOS 的 <kbd>⌘ A</kbd>，或 Windows 的 <kbd>Ctrl A</kbd>。</li>
+                    <li>粘贴新 JSON，点击 <strong>Commit changes…</strong>，填写说明并确认提交。</li>
+                    <li>到 Actions 页面等待绿色成功标记。</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </section>
           <button class="logout-button" id="logout-button" type="button">退出管理</button>
         </div>
 
