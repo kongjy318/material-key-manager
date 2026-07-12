@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="验证管理员密码并生成可立即使用的签名访问密钥。">
+    <meta name="color-scheme" content="light dark">
+    <title>访问密钥生成器</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <script type="module" src="./assets/js/app.js"></script>
+  </head>
+  <body>
+    <div class="glow glow-one" aria-hidden="true"></div><div class="glow glow-two" aria-hidden="true"></div>
+    <header class="header shell"><a class="brand" href="./"><span class="brand-dot" aria-hidden="true"></span>访问密钥生成器</a><span class="local-badge">SIGNED ACCESS</span></header>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">ADMIN KEY CONSOLE</p>
+        <h1>验证管理员身份，<br><span>一键签发访问密钥。</span></h1>
+        <p>管理员密码、签名私钥和生成过程只在当前浏览器内处理。生成的密钥可立即用于资料领取网站。</p>
+      </section>
+
+      <section class="manager auth-manager" aria-labelledby="manager-title">
+        <div class="manager-head">
+          <div><p class="section-label">管理员入口</p><h2 id="manager-title">访问密钥签发中心</h2></div>
+          <span class="security-state" id="security-state"><i></i>等待验证</span>
+        </div>
+
+        <div class="auth-view" id="auth-view">
+          <div class="step-title"><span>01</span><div><h3>验证管理员密码</h3><p>输入两位管理员中任意一人的密码即可进入</p></div></div>
+          <form id="login-form" novalidate>
+            <label for="admin-password">管理员密码</label>
+            <div class="key-input">
+              <input id="admin-password" type="password" autocomplete="current-password" placeholder="输入管理员密码" maxlength="256" required>
+              <button id="toggle-password" type="button">显示</button>
+            </div>
+            <p class="message" id="login-message" role="alert" aria-live="assertive"></p>
+            <button class="primary-button" id="login-button" type="submit"><span>验证并进入</span><i class="spinner" aria-hidden="true"></i></button>
+          </form>
+        </div>
+
+        <div class="generator-view" id="generator-view" hidden>
+          <div class="step-title"><span>02</span><div><h3>生成新的访问密钥</h3><p>每枚密钥自生成时起固定有效 365 天，可访问全部资料</p></div></div>
+          <button class="primary-button accent-button generate-key-button" id="generate-button" type="button">自动生成新密钥</button>
+
+          <div class="result" id="result" hidden>
+            <div class="result-mark" aria-hidden="true">✓</div>
+            <p>新的签名访问密钥</p>
+            <div class="token-box"><code id="new-key"></code></div>
+            <button class="download-button" id="copy-key" type="button">复制访问密钥</button>
+            <p class="copy-message" id="copy-message" aria-live="polite"></p>
+            <div class="date-grid">
+              <div><span>创建时间</span><strong id="created-date"></strong></div>
+              <div><span>到期时间</span><strong id="expires-date"></strong></div>
+            </div>
+            <p class="warning">密钥只显示在当前页面，不会自动保存。请复制后立即妥善交付。</p>
+          </div>
+          <button class="logout-button" id="logout-button" type="button">退出管理</button>
+        </div>
+
+        <div class="setup-warning" id="setup-warning" hidden>
+          <strong>尚未完成首次初始化</strong>
+          <p>请在项目终端运行 <code>npm run setup-auth</code>，设置管理员密码并关联资料网站。</p>
+        </div>
+      </section>
+
+      <section class="boundary" aria-labelledby="boundary-title">
+        <p class="section-label">工作方式</p><h2 id="boundary-title">生成即生效，无需更新资料仓库</h2>
+        <div class="boundary-grid">
+          <div><span>01</span><strong>密码解锁</strong><p>管理员密码通过 PBKDF2 派生密钥，只用于解密签名私钥。</p></div>
+          <div><span>02</span><strong>数字签名</strong><p>使用 ECDSA P-256 为访问信息、创建时间和到期时间签名。</p></div>
+          <div><span>03</span><strong>公开验证</strong><p>资料网站只保存公钥，可验证密钥，但无法伪造新密钥。</p></div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer shell"><p>纯静态 · 无服务器 · 无追踪</p><p>刷新或退出会清除管理员会话</p></footer>
+  </body>
+</html>

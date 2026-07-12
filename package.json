@@ -1,0 +1,13 @@
+{
+  "name": "material-key-manager",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "纯静态资料访问密钥轮换工具",
+  "scripts": {
+    "setup-auth": "node scripts/setup-auth.mjs",
+    "serve": "node serve.mjs",
+    "check": "node check.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,20 @@
+{
+  "configured": true,
+  "version": 2,
+  "accounts": [
+    {
+      "id": "admin-1",
+      "iterations": 300000,
+      "salt": "4wxq34uPUvQuOXIfEE/msQ==",
+      "iv": "6ijtEe3viR8xcn0g",
+      "ciphertext": "vmCuC6LV7oj9UavfNL7s2dg3ojwLQFJFUqotHu+7yGz2gVut1yV21kxHeTVSAoQt+R28GkahLdNTIYkqr1AoThBkwfExeeUx8/UxVKTUan0ayYPTg5NoMmIUtw/JhkauW8Tq8zCP32wwRGd6tLM02s2PZYSaVO0lHMB40A9/CgXRQ108HdKXWztVG2PSd1+ISCr6kfCK0yVxUyGW6DavNcMorkoSLQSvoi+FrNbuW3Z1rlhajImRccWiZzTqoe7n57dfCb9LstlcFCt61tyoqf13xwPWlbayJ6xpTg6WKhTls23iwq2tzf8MITtp7wvS4ljTOkzra7pGRxNNwSfEIeNzmLAwv93qQIyEX41Z+l6uUDwILf26ccc2XA9ytoGEIjPEtR6pZiNxK8N76xp8UrU="
+    },
+    {
+      "id": "admin-2",
+      "iterations": 300000,
+      "salt": "wQajtVDiXlPWA90OrSXzFw==",
+      "iv": "HSgoX5Hw3nRmgLPa",
+      "ciphertext": "FckQbc62HZSVBl3qq1ye8I9sF1uq8ZdHKMrhgLVA3LBICRw2qXvCNDtadrUG+lhKioGHSoetwVjmMKKHLE9JUTlorO7X6+eOArMiGDiwVpmQwAIEJQZU3esdjev5klYtMuWXMqepH/NAg2gFHdawrUr7C361xjX9zR5rQMfXpXjh7N6fMcUDcAt4xybvIjoztnAl3A8hrYQIsZVmUGE9tZMAyliEwHg5R/AfBeKxcbXnxgnd9+2a8YH86U17hiYspfdVLgNBSsozcg6ASE6Ngz/7/b6TdUSHExhgLXG32wIfIJ6slNoOnryZCf9cp6Iu+jCE2aRMU0iqK97pbH4+KHELmag5V4+1BdoS5XxjtAweiXV7kBBzKiEzgKuVSAzd79LXw+yOwIx0YBV6utpX+Bs="
+    }
+  ]
+}
