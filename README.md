@@ -58,6 +58,36 @@ npm run serve
 
 访问密钥较长是正常现象，其中包含签名载荷和防伪签名。用户只需完整复制粘贴，不需要手动输入。
 
+生成和复制访问密钥不需要登录 GitHub，也不会修改 GitHub 仓库。管理员只需打开已经部署的管理网站，输入两个管理员密码中的任意一个即可。
+
+## macOS 更新管理网站代码
+
+打开“终端”，运行：
+
+```bash
+cd /Users/liu/Documents/Codex/2026-07-12/material-download-verification-github-pages-1/material-key-manager
+git add .
+git status
+git commit -m "Update key manager"
+git push origin main
+```
+
+## Windows 更新管理网站代码
+
+先安装 Node.js 20 或更高版本以及 Git for Windows，然后在 PowerShell 或 Windows Terminal 运行：
+
+```powershell
+cd "C:\你的项目路径\material-download-verification-github-pages-1\material-key-manager"
+git add .
+git status
+git commit -m "Update key manager"
+git push origin main
+```
+
+第一次 `git push` 时，Git Credential Manager 可能打开浏览器要求登录 GitHub并授权。已经保存凭据后，日常推送通常不需要重新登录。查看仓库 Settings、Pages 和 Actions 时需要在浏览器登录拥有仓库权限的账号；仅使用部署好的密钥生成网页不需要登录 GitHub。
+
+提交前务必检查 `git status`，不要提交 `.env`、`*.backup.json` 或 `node_modules`。重新运行 `npm run setup-auth` 会更换签名密钥对，让此前生成的全部访问密钥失效；不要把它当作日常更新命令。
+
 ## 自检
 
 ```bash
